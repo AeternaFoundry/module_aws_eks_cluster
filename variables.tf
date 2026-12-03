@@ -41,6 +41,8 @@ Optional:
     - kube_controller_manager_config (block):
         - horizontal_pod_autoscaler_controller_config (optional, block):
             - horizontal_pod_autoscaler_sync_period (optional)
+        - pod_gc_controller_config (optional, block):
+            - terminated_pod_gc_threshold (optional)
     - kube_scheduler_config (block):
         - node_resources_fit (optional, block):
             - scoring_strategy (optional, block):
@@ -123,6 +125,9 @@ EOT
     kube_controller_manager_config = optional(object({
       horizontal_pod_autoscaler_controller_config = optional(object({
         horizontal_pod_autoscaler_sync_period = optional(string)
+      }))
+      pod_gc_controller_config = optional(object({
+        terminated_pod_gc_threshold = optional(number)
       }))
     }))
     kube_scheduler_config = optional(object({

@@ -78,6 +78,12 @@ resource "aws_eks_cluster" "eks_clusters" {
           horizontal_pod_autoscaler_sync_period = horizontal_pod_autoscaler_controller_config.value.horizontal_pod_autoscaler_sync_period
         }
       }
+      dynamic "pod_gc_controller_config" {
+        for_each = kube_controller_manager_config.value.pod_gc_controller_config != null ? [kube_controller_manager_config.value.pod_gc_controller_config] : []
+        content {
+          terminated_pod_gc_threshold = pod_gc_controller_config.value.terminated_pod_gc_threshold
+        }
+      }
     }
   }
 
