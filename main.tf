@@ -177,6 +177,15 @@ resource "aws_eks_cluster" "eks_clusters" {
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "upgrade_policy" {
     for_each = each.value.upgrade_policy != null ? [each.value.upgrade_policy] : []
     content {

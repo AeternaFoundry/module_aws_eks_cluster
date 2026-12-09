@@ -72,6 +72,10 @@ Optional:
     - storage_config (block):
         - block_storage (optional, block):
             - enabled (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - upgrade_policy (block):
         - support_type (optional)
     - zonal_shift_config (block):
@@ -173,6 +177,11 @@ EOT
         enabled = optional(bool)
       }))
     }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
     upgrade_policy = optional(object({
       support_type = optional(string)
     }))
@@ -180,6 +189,14 @@ EOT
       enabled = optional(bool)
     }))
   }))
-  # Note: 19 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.eks_clusters : (
+        v.compute_config == null || (v.compute_config.node_pools == null || (alltrue([for x in v.compute_config.node_pools : contains(["general-purpose", "system"], x)])))
+      )
+    ])
+    error_message = "must be one of: \"general-purpose\", \"system\""
+  }
+  # Note: 18 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
